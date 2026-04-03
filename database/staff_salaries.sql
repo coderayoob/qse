@@ -1,0 +1,127 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.3
+-- https://www.phpmyadmin.net/
+--
+-- Host: 103.212.121.63:3306
+-- Generation Time: Feb 26, 2026 at 09:22 PM
+-- Server version: 11.4.10-MariaDB-ubu2404
+-- PHP Version: 8.1.33
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `a90_in001_BAV`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `staff_salaries`
+--
+
+CREATE TABLE `staff_salaries` (
+  `id` varchar(30) NOT NULL,
+  `staff_id` varchar(50) DEFAULT NULL,
+  `date` date DEFAULT NULL,
+  `basic_salary` decimal(14,2) DEFAULT NULL,
+  `other_allowance` decimal(14,2) DEFAULT NULL,
+  `absent_days` int(11) DEFAULT NULL,
+  `overtime_hours` decimal(10,2) DEFAULT NULL,
+  `total_amount` decimal(14,2) DEFAULT NULL,
+  `project_id` varchar(50) DEFAULT NULL,
+  `outstanding_deduction` decimal(12,2) DEFAULT NULL,
+  `advance_deduction` decimal(12,2) DEFAULT NULL,
+  `advance_deduction_reason` text DEFAULT NULL,
+  `include_vat` tinyint(1) DEFAULT NULL,
+  `vat_amount` decimal(12,2) DEFAULT NULL,
+  `salary_month_end` date DEFAULT NULL,
+  `overtime_rate` decimal(12,4) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `staff_salaries`
+--
+
+INSERT INTO `staff_salaries` (`id`, `staff_id`, `date`, `basic_salary`, `other_allowance`, `absent_days`, `overtime_hours`, `total_amount`, `project_id`, `outstanding_deduction`, `advance_deduction`, `advance_deduction_reason`, `include_vat`, `vat_amount`, `salary_month_end`, `overtime_rate`) VALUES
+('1761821963915', '1761821889067', NULL, 1000.00, 0.00, 0, 0.00, 1000.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 6.2500),
+('1761822001060', '1761821889067', NULL, 2000.00, 0.00, 0, 0.00, 2000.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 12.5000),
+('1761822103132', '1761821889067', NULL, 2000.00, 0.00, 0, 0.00, 2000.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 12.5000),
+('1761822157179', '1761821889067', NULL, 300.00, 0.00, 0, 0.00, 300.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 1.8750),
+('1761822190891', '1761821889067', NULL, 100.00, 0.00, 0, 0.00, 100.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 0.6250),
+('1761822230995', '1761821889067', NULL, 900.00, 0.00, 0, 0.00, 900.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 5.6250),
+('1761822261468', '1761821889067', NULL, 600.00, 0.00, 0, 0.00, 600.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 3.7500),
+('1761822450229', '1761821889067', NULL, 100.00, 0.00, 0, 0.00, 100.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 0.6250),
+('1761822617163', '1761821889067', NULL, 1000.00, 0.00, 0, 0.00, 1000.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 6.2500),
+('1761829184714', '1761814141513', NULL, 7500.00, 0.00, 16, 0.00, 3387.10, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 46.8750),
+('1761829208782', '1761814339558', NULL, 3000.00, 0.00, 0, 0.00, 3000.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 18.7500),
+('1763557552333', '1761821889067', NULL, 1000.00, 0.00, 0, 0.00, 1000.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 6.2500),
+('1763564062096', '1761814141513', NULL, 7500.00, 0.00, 0, 0.00, 7500.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 46.8750),
+('1763564077999', '1761814339558', NULL, 3000.00, 0.00, 0, 0.00, 3000.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 18.7500),
+('1763564150916', '1761814141513', NULL, 7500.00, 0.00, 0, 0.00, 7500.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 46.8750),
+('1763564165002', '1761814339558', NULL, 3000.00, 0.00, 0, 0.00, 3000.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 18.7500),
+('1763564321118', '1761814141513', NULL, 7500.00, 0.00, 0, 0.00, 7500.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 46.8750),
+('1763564333605', '1761814339558', NULL, 3000.00, 0.00, 0, 0.00, 3000.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 18.7500),
+('1763564351308', '1761814141513', NULL, 7500.00, 0.00, 0, 0.00, 7500.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 46.8750),
+('1763564360329', '1761814339558', NULL, 3000.00, 0.00, 0, 0.00, 3000.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 18.7500),
+('1763564396337', '1761814141513', NULL, 7500.00, 0.00, 0, 0.00, 7500.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 46.8750),
+('1763564406455', '1761814339558', NULL, 3000.00, 0.00, 0, 0.00, 3000.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 18.7500),
+('1763564432709', '1761814141513', NULL, 7500.00, 0.00, 0, 0.00, 7500.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 46.8750),
+('1763564445946', '1761814339558', NULL, 3000.00, 0.00, 0, 0.00, 3000.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 18.7500),
+('1763564495957', '1761821889067', NULL, 2000.00, 0.00, 0, 0.00, 2000.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 12.5000),
+('1763564514893', '1761821889067', NULL, 2000.00, 0.00, 0, 0.00, 2000.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 12.5000),
+('1763564561404', '1761821889067', NULL, 1000.00, 0.00, 0, 0.00, 1000.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 6.2500),
+('1763564619649', '1761821889067', NULL, 5000.00, 0.00, 0, 0.00, 5000.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 31.2500),
+('1765873641611', '1761814141513', NULL, 7500.00, 0.00, 0, 0.00, 7500.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 46.8750),
+('1765873660835', '1761814339558', NULL, 3000.00, 0.00, 0, 0.00, 3000.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL, 18.7500);
+
+--
+-- Triggers `staff_salaries`
+--
+DELIMITER $$
+CREATE TRIGGER `trg_staff_salary_month_end` BEFORE INSERT ON `staff_salaries` FOR EACH ROW SET NEW.salary_month_end = LAST_DAY(NEW.date)
+$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `trg_staff_salary_sync_ins` BEFORE INSERT ON `staff_salaries` FOR EACH ROW SET NEW.salary_month_end = NEW.date
+$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `trg_staff_salary_sync_upd` BEFORE UPDATE ON `staff_salaries` FOR EACH ROW SET NEW.salary_month_end = NEW.date
+$$
+DELIMITER ;
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `staff_salaries`
+--
+ALTER TABLE `staff_salaries`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `staff_id` (`staff_id`),
+  ADD KEY `project_id` (`project_id`);
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `staff_salaries`
+--
+ALTER TABLE `staff_salaries`
+  ADD CONSTRAINT `staff_salaries_ibfk_1` FOREIGN KEY (`staff_id`) REFERENCES `staff` (`id`),
+  ADD CONSTRAINT `staff_salaries_ibfk_2` FOREIGN KEY (`project_id`) REFERENCES `projects` (`id`);
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

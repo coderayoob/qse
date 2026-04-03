@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WCC API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-result { margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .success { background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+        .error { background-color: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
+        .info { background-color: #d1ecf1; border: 1px solid #bee5eb; color: #0c5460; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>WCC API Connection Test</h1>
+    
+    <div>
+        <button onclick="testConnection()">Test Database Connection</button>
+        <button onclick="testProjects()">Test Projects API</button>
+        <button onclick="testStaff()">Test Staff API</button>
+    </div>
+    
+    <div id="results"></div>
+
+    <script>
+        function addResult(message, type = 'info') {
+            const results = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = `test-result ${type}`;
+            div.innerHTML = `<strong>${new Date().toLocaleTimeString()}:</strong> ${message}`;
+            results.appendChild(div);
+        }
+
+        async function testConnection() {
+            try {
+                addResult('Testing database connection...', 'info');
+                const response = await fetch('/qse/accounts/api/test-connection.php');
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    addResult('✅ Database connection successful!', 'success');
+                    addResult(`Connected to: ${data.database.database}`, 'info');
+                    if (data.database.query_test === 'passed') {
+                        addResult('✅ Database query test passed!', 'success');
+                    } else {
+                        addResult(`❌ Query test failed: ${data.database.error}`, 'error');
+                    }
+                } else {
+                    addResult(`❌ Connection failed: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                addResult(`❌ Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function testProjects() {
+            try {
+                addResult('Testing projects API...', 'info');
+                const response = await fetch('/qse/accounts/api/projects.php');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    addResult(`✅ Projects API working! Found ${Array.isArray(data) ? data.length : 1} records`, 'success');
+                } else {
+                    addResult(`❌ Projects API error: ${response.status}`, 'error');
+                }
+            } catch (error) {
+                addResult(`❌ Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function testStaff() {
+            try {
+                addResult('Testing staff API...', 'info');
+                const response = await fetch('/qse/accounts/api/staff.php');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    addResult(`✅ Staff API working! Found ${Array.isArray(data) ? data.length : 1} records`, 'success');
+                } else {
+                    addResult(`❌ Staff API error: ${response.status}`, 'error');
+                }
+            } catch (error) {
+                addResult(`❌ Error: ${error.message}`, 'error');
+            }
+        }
+
+        // Run connection test automatically on page load
+        window.addEventListener('load', testConnection);
+    </script>
+</body>
+</html>

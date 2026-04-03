@@ -1,0 +1,36 @@
+{
+  "env": {
+    "browser": true,
+    "es2021": true,
+    "node": true,
+    "commonjs": true,
+    "es6": true
+  },
+  "globals": {
+    "require": "readonly",
+    "__dirname": "readonly",
+    "__filename": "readonly",
+    "module": "readonly",
+    "process": "readonly",
+    "exports": "readonly"
+  },
+  "extends": [
+    "eslint:recommended"
+  ],
+  "parserOptions": {
+    "ecmaVersion": 12,
+    "sourceType": "module"
+  },
+  "rules": {
+    "indent": ["error", 2],
+    "linebreak-style": ["off"],
+    "quotes": ["error", "double"],
+    "semi": ["error", "always"],
+    "no-console": ["off"],
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
+    "no-undef": "off",
+    "no-implicit-globals": "error",
+    "prefer-const": "error",
+    "no-var": "error"
+  }
+}

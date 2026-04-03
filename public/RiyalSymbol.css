@@ -1,0 +1,45 @@
+/* Saudi Riyal Font Definition */
+@font-face {
+    font-family: 'saudi-riyal';
+    src: url('/font/saudi-riyal.eot');
+    src: url('/font/saudi-riyal.eot#iefix') format('embedded-opentype'),
+         url('/font/saudi-riyal.woff') format('woff'),
+         url('/font/saudi-riyal.ttf') format('truetype'),
+         url('/font/saudi-riyal.svg#saudi-riyal') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+.saudi-riyal {
+    font-family: 'saudi-riyal', Arial, sans-serif !important;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    
+    /* Better Font Rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    
+    /* Ensure proper display */
+    display: inline-block;
+}
+
+/* Additional icon class for menu items */
+.saudi-riyal-icon::before {
+    font-family: 'saudi-riyal', Arial, sans-serif !important;
+    content: '\e900';
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    
+    /* Ensure proper display */
+    display: inline-block;
+    min-width: 1em;
+}

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WCC Project Management</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        .dark {
+            background-color: #1a202c;
+            color: white;
+        }
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            position: fixed;
+            background-color: #2d3748;
+            color: white;
+            overflow-y: auto;
+            z-index: 10;
+        }
+        .main-content {
+            margin-left: 240px;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .header {
+            height: 60px;
+            background-color: #4a5568;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+        .nav-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .nav-item:hover {
+            background-color: #4a5568;
+        }
+        .nav-item.active {
+            background-color: #4299e1;
+        }
+        .page-content {
+            padding: 20px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .dark .stat-card {
+            background: #2d3748;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .dark th, .dark td {
+            border-bottom: 1px solid #4a5568;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Mock data for the application
+        const mockProjects = [
+            { id: 'PROJ-WCC-001/2026', name: 'Office Renovation', client: 'ABC Company', budget: 50000, received: 45000, status: 'active', startDate: '2026-01-01', endDate: '2026-06-30' },
+            { id: 'PROJ-WCC-002/2026', name: 'Building Construction', client: 'XYZ Corp', budget: 120000, received: 80000, status: 'active', startDate: '2026-01-15', endDate: '2026-12-31' },
+            { id: 'PROJ-WCC-003/2026', name: 'Warehouse Setup', client: 'PQR Ltd', budget: 75000, received: 75000, status: 'completed', startDate: '2025-10-01', endDate: '2025-12-15' }
+        ];
+
+        const mockStaff = [
+            { id: 'STF-001', name: 'John Smith', position: 'Project Manager', salary: 5000, contact: 'john@example.com' },
+            { id: 'STF-002', name: 'Jane Doe', position: 'Engineer', salary: 4000, contact: 'jane@example.com' },
+            { id: 'STF-003', name: 'Mike Johnson', position: 'Accountant', salary: 3500, contact: 'mike@example.com' }
+        ];
+
+        const mockVendors = [
+            { id: 'VND-001', company: 'ABC Supplies', contact: 'contact@abcsupplies.com', phone: '+1234567890' },
+            { id: 'VND-002', company: 'XYZ Materials', contact: 'info@xyzmaterials.com', phone: '+1234567891' }
+        ];
+
+        // Navigation component
+        const Sidebar = ({ activePage, setActivePage }) => {
+            const menuItems = [
+                { id: 'dashboard', label: 'Dashboard', icon: '📊' },
+                { id: 'projects', label: 'Projects', icon: '🏗️' },
+                { id: 'staff', label: 'Staff', icon: '👥' },
+                { id: 'vendors', label: 'Vendors', icon: '🏢' },
+                { id: 'purchases', label: 'Purchases', icon: '🛒' },
+                { id: 'expenses', label: 'Expenses', icon: '💰' },
+                { id: 'reports', label: 'Reports', icon: '📈' },
+                { id: 'settings', label: 'Settings', icon: '⚙️' }
+            ];
+
+            return (
+                <div className="sidebar">
+                    <div className="p-4 text-xl font-bold border-b border-gray-600">
+                        WCC Management
+                    </div>
+                    <div className="mt-4">
+                        {menuItems.map(item => (
+                            <div 
+                                key={item.id}
+                                className={`nav-item ${activePage === item.id ? 'active' : ''}`}
+                                onClick={() => setActivePage(item.id)}
+                            >
+                                <span className="mr-2">{item.icon}</span>
+                                {item.label}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        };
+
+        // Header component
+        const Header = ({ isDarkMode, toggleDarkMode }) => {
+            return (
+                <div className="header">
+                    <div className="flex justify-between items-center w-full">
+                        <h1 className="text-xl font-bold">WCC Project Management</h1>
+                        <div className="flex items-center space-x-4">
+                            <button 
+                                onClick={toggleDarkMode}
+                                className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded"
+                            >
+                                {isDarkMode ? 'Light Mode' : 'Dark Mode'}
+                            </button>
+                            <div className="text-sm">User: Admin</div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Dashboard component
+        const Dashboard = () => {
+            const totalProjects = mockProjects.length;
+            const activeProjects = mockProjects.filter(p => p.status === 'active').length;
+            const totalStaff = mockStaff.length;
+            const totalVendors = mockVendors.length;
+
+            const totalBudget = mockProjects.reduce((sum, project) => sum + project.budget, 0);
+            const totalReceived = mockProjects.reduce((sum, project) => sum + project.received, 0);
+            const profit = totalReceived - (totalStaff * 3000); // Simplified calculation
+
+            return (
+                <div className="page-content">
+                    <h2 className="text-2xl font-bold mb-6">Dashboard</h2>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <div className="stat-card">
+                            <h3 className="text-lg font-semibold">Total Projects</h3>
+                            <p className="text-3xl font-bold text-blue-600">{totalProjects}</p>
+                        </div>
+                        <div className="stat-card">
+                            <h3 className="text-lg font-semibold">Active Projects</h3>
+                            <p className="text-3xl font-bold text-green-600">{activeProjects}</p>
+                        </div>
+                        <div className="stat-card">
+                            <h3 className="text-lg font-semibold">Total Staff</h3>
+                            <p className="text-3xl font-bold text-purple-600">{totalStaff}</p>
+                        </div>
+                        <div className="stat-card">
+                            <h3 className="text-lg font-semibold">Total Vendors</h3>
+                            <p className="text-3xl font-bold text-yellow-600">{totalVendors}</p>
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div className="stat-card">
+                            <h3 className="text-lg font-semibold">Financial Overview</h3>
+                            <div className="mt-4">
+                                <div className="flex justify-between mb-2">
+                                    <span>Total Budget:</span>
+                                    <span className="font-semibold">﷼{totalBudget.toLocaleString()}</span>
+                                </div>
+                                <div className="flex justify-between mb-2">
+                                    <span>Total Received:</span>
+                                    <span className="font-semibold text-green-600">﷼{totalReceived.toLocaleString()}</span>
+                                </div>
+                                <div className="flex justify-between mb-2">
+                                    <span>Estimated Profit:</span>
+                                    <span className={`font-semibold ${profit >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                                        {profit >= 0 ? '﷼' : '-﷼'}{Math.abs(profit).toLocaleString()}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="stat-card">
+                            <h3 className="text-lg font-semibold">Recent Projects</h3>
+                            <table className="mt-4">
+                                <thead>
+                                    <tr>
+                                        <th>Project</th>
+                                        <th>Client</th>
+                                        <th>Status</th>
+                                        <th>Budget</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {mockProjects.slice(0, 3).map(project => (
+                                        <tr key={project.id}>
+                                            <td>{project.name}</td>
+                                            <td>{project.client}</td>
+                                            <td>
+                                                <span className={`px-2 py-1 rounded text-xs ${
+                                                    project.status === 'active' ? 'bg-green-200 text-green-800' : 
+                                                    project.status === 'completed' ? 'bg-blue-200 text-blue-800' : 
+                                                    'bg-yellow-200 text-yellow-800'
+                                                }`}>
+                                                    {project.status}
+                                                </span>
+                                            </td>
+                                            <td>﷼{project.budget.toLocaleString()}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Projects component
+        const Projects = () => {
+            return (
+                <div className="page-content">
+                    <h2 className="text-2xl font-bold mb-6">Projects</h2>
+                    <div className="stat-card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Project Name</th>
+                                    <th>Client</th>
+                                    <th>Budget</th>
+                                    <th>Received</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {mockProjects.map(project => (
+                                    <tr key={project.id}>
+                                        <td>{project.id}</td>
+                                        <td>{project.name}</td>
+                                        <td>{project.client}</td>
+                                        <td>﷼{project.budget.toLocaleString()}</td>
+                                        <td>﷼{project.received.toLocaleString()}</td>
+                                        <td>
+                                            <span className={`px-2 py-1 rounded text-xs ${
+                                                project.status === 'active' ? 'bg-green-200 text-green-800' : 
+                                                project.status === 'completed' ? 'bg-blue-200 text-blue-800' : 
+                                                'bg-yellow-200 text-yellow-800'
+                                            }`}>
+                                                {project.status}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            );
+        };
+
+        // Staff component
+        const Staff = () => {
+            return (
+                <div className="page-content">
+                    <h2 className="text-2xl font-bold mb-6">Staff Management</h2>
+                    <div className="stat-card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Position</th>
+                                    <th>Salary</th>
+                                    <th>Contact</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {mockStaff.map(staff => (
+                                    <tr key={staff.id}>
+                                        <td>{staff.id}</td>
+                                        <td>{staff.name}</td>
+                                        <td>{staff.position}</td>
+                                        <td>﷼{staff.salary.toLocaleString()}</td>
+                                        <td>{staff.contact}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            );
+        };
+
+        // Vendors component
+        const Vendors = () => {
+            return (
+                <div className="page-content">
+                    <h2 className="text-2xl font-bold mb-6">Vendors</h2>
+                    <div className="stat-card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Company</th>
+                                    <th>Contact</th>
+                                    <th>Phone</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {mockVendors.map(vendor => (
+                                    <tr key={vendor.id}>
+                                        <td>{vendor.id}</td>
+                                        <td>{vendor.company}</td>
+                                        <td>{vendor.contact}</td>
+                                        <td>{vendor.phone}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            );
+        };
+
+        // Main App component
+        const App = () => {
+            const [activePage, setActivePage] = useState('dashboard');
+            const [isDarkMode, setIsDarkMode] = useState(false);
+
+            const toggleDarkMode = () => {
+                setIsDarkMode(!isDarkMode);
+            };
+
+            const renderPage = () => {
+                switch(activePage) {
+                    case 'dashboard':
+                        return <Dashboard />;
+                    case 'projects':
+                        return <Projects />;
+                    case 'staff':
+                        return <Staff />;
+                    case 'vendors':
+                        return <Vendors />;
+                    case 'purchases':
+                        return <div className="page-content"><h2 className="text-2xl font-bold mb-6">Purchases</h2><p>Purchases management page</p></div>;
+                    case 'expenses':
+                        return <div className="page-content"><h2 className="text-2xl font-bold mb-6">Expenses</h2><p>Expenses management page</p></div>;
+                    case 'reports':
+                        return <div className="page-content"><h2 className="text-2xl font-bold mb-6">Reports</h2><p>Reports and analytics page</p></div>;
+                    case 'settings':
+                        return <div className="page-content"><h2 className="text-2xl font-bold mb-6">Settings</h2><p>Application settings page</p></div>;
+                    default:
+                        return <Dashboard />;
+                }
+            };
+
+            return (
+                <div className={isDarkMode ? 'dark' : ''}>
+                    <Sidebar activePage={activePage} setActivePage={setActivePage} />
+                    <div className="main-content">
+                        <Header isDarkMode={isDarkMode} toggleDarkMode={toggleDarkMode} />
+                        {renderPage()}
+                    </div>
+                </div>
+            );
+        };
+
+        const rootElement = document.getElementById('root');
+        const root = ReactDOM.createRoot(rootElement);
+        root.render(<App />);
+    </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WCC Accounting System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .status {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e8f5e9;
+            border-radius: 4px;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>WCC Accounting System</h1>
+        <p>Welcome to the WCC Accounting System. This is a desktop application built with Electron.</p>
+        
+        <div class="status" id="status">
+            Application loaded successfully!
+        </div>
+        
+        <div style="margin-top: 30px; text-align: center;">
+            <button onclick="checkElectronAPI()">Check Electron API</button>
+            <button onclick="getAppVersion()">Get App Version</button>
+        </div>
+    </div>
+
+    <script>
+        // Test the Electron API
+        function checkElectronAPI() {
+            const statusElement = document.getElementById('status');
+            if (window.electronAPI) {
+                statusElement.textContent = 'Electron API is available!';
+                statusElement.style.backgroundColor = '#e3f2fd';
+                statusElement.style.color = '#1565c0';
+            } else {
+                statusElement.textContent = 'Electron API is not available. Make sure you\'re running this in Electron.';
+                statusElement.style.backgroundColor = '#ffebee';
+                statusElement.style.color = '#c62828';
+            }
+        }
+
+        async function getAppVersion() {
+            if (window.electronAPI) {
+                try {
+                    const version = await window.electronAPI.getAppVersion();
+                    document.getElementById('status').textContent = `App Version: ${version}`;
+                } catch (error) {
+                    document.getElementById('status').textContent = `Error getting version: ${error.message}`;
+                }
+            } else {
+                document.getElementById('status').textContent = 'Cannot get version: Electron API not available';
+            }
+        }
+
+        // Check if Electron API is available on load
+        document.addEventListener('DOMContentLoaded', (event) => {
+            checkElectronAPI();
+        });
+    </script>
+</body>
+</html>

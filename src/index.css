@@ -1,0 +1,356 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles and animations */
+@layer base {
+    html {
+        font-family: 'Inter', system-ui, sans-serif;
+        direction: ltr;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: #f9fafb;
+    }
+
+    #root {
+        height: 100vh;
+    }
+}
+
+@layer components {
+    .glass {
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-primary {
+        @apply bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+    }
+
+    .btn-secondary {
+        @apply bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2;
+    }
+
+    .stat-card {
+        @apply bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-6 hover:shadow-2xl transition-all duration-500;
+    }
+}
+
+@layer utilities {
+    .text-gradient {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .animate-fade-in-up {
+        animation: fadeInUp 0.6s ease-out forwards;
+    }
+    
+    .animate-bounce-in {
+        animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    }
+    
+    .animate-float {
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    .animate-pulse-glow {
+        animation: pulseGlow 2s infinite;
+    }
+    
+    .animate-zoom-in {
+        animation: zoomIn 0.6s ease-out forwards;
+    }
+    
+    .animate-slide-in-left {
+        animation: slideInLeft 0.6s ease-out forwards;
+    }
+    
+    .animate-slide-in-right {
+        animation: slideInRight 0.6s ease-out forwards;
+    }
+}
+
+/* Custom animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Print-specific styles */
+@media print {
+    body {
+        background: white;
+        margin: 0;
+        padding: 0;
+    }
+    
+    /* Ensure proper page sizing */
+    @page {
+        size: A4;
+        margin: 1cm;
+    }
+    
+    /* Hide elements that shouldn't be printed */
+    .no-print {
+        display: none !important;
+    }
+    
+    /* Ensure content fits properly on printed page */
+    .print-container {
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+    }
+    
+    /* Remove animations and transitions for printing */
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+    
+    /* Ensure proper text rendering for print */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
+
+/* Dashboard Print Styles - A4 Portrait */
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 1cm;
+    }
+    
+    body {
+        background: white;
+        margin: 0;
+        padding: 0;
+        font-size: 12pt;
+        line-height: 1.4;
+    }
+    
+    #root {
+        height: auto;
+    }
+    
+    /* Dashboard specific print styles */
+    .print-dashboard {
+        width: 210mm; /* A4 width */
+        min-height: 297mm; /* A4 height */
+        margin: 0 auto;
+        padding: 1cm;
+        background: white;
+        color: black;
+        font-family: Arial, sans-serif;
+    }
+    
+    /* Hide non-essential elements when printing */
+    .no-print, 
+    .print-dashboard button, 
+    .print-dashboard .no-print {
+        display: none !important;
+    }
+    
+    /* Ensure proper spacing and layout for print */
+    .print-dashboard .stat-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    
+    .print-dashboard .grid {
+        display: grid;
+        grid-gap: 1rem;
+    }
+    
+    .print-dashboard .text-3xl {
+        font-size: 1.5rem;
+    }
+    
+    .print-dashboard .text-2xl {
+        font-size: 1.25rem;
+    }
+    
+    .print-dashboard .text-xl {
+        font-size: 1.125rem;
+    }
+    
+    /* Charts and graphs */
+    .print-dashboard canvas {
+        max-width: 100%;
+        height: auto;
+    }
+    
+    /* Tables */
+    .print-dashboard table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 1rem;
+    }
+    
+    .print-dashboard table th,
+    .print-dashboard table td {
+        border: 1px solid #000;
+        padding: 0.25rem;
+        text-align: left;
+    }
+    
+    .print-dashboard table th {
+        background-color: #f0f0f0;
+        font-weight: bold;
+    }
+    
+    /* Ensure proper page breaks */
+    .print-dashboard .page-break {
+        page-break-before: always;
+    }
+    
+    /* Print headers and footers */
+    .print-dashboard-header {
+        text-align: center;
+        margin-bottom: 1rem;
+        border-bottom: 2px solid #000;
+        padding-bottom: 0.5rem;
+    }
+    
+    .print-dashboard-footer {
+        text-align: center;
+        margin-top: 1rem;
+        border-top: 1px solid #000;
+        padding-top: 0.5rem;
+        font-size: 0.875rem;
+    }
+}

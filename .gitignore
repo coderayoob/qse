@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+*.zip
+*.7z
+*.rar
+*.bak
+*.tmp
+*.log
+data/
+Data backup/
+*.dwg
+*.rvt
+database/xampp-windows-x64-8.2.12-0-VS16-installer.exe
